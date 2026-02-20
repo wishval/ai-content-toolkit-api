@@ -19,14 +19,14 @@ class LogApiUsage
             $responseData = json_decode($response->getContent(), true);
             $usage = $responseData['usage'] ?? null;
 
-            $endpoint = str_replace('/api/tools/', '', $request->path());
+            $endpoint = str_replace('api/tools/', '', $request->path());
 
             ApiUsageLog::create([
                 'user_id' => $request->user()->id,
                 'endpoint' => $endpoint,
                 'tokens_used' => $usage['tokens_used'] ?? 0,
                 'model_used' => $usage['model'] ?? 'unknown',
-                'request_payload' => $request->validated(),
+                'request_payload' => $request->all(),
                 'response_payload' => $responseData['data'] ?? [],
                 'processing_time_ms' => (int) ((microtime(true) - $startTime) * 1000),
             ]);
